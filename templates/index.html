@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wolfram Analytics Card</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="background-glow glow-1"></div>
+<div class="background-glow glow-2"></div>
+<div class="background-glow glow-3"></div>
+
+<div class="container">
+
+    <div class="form-card">
+
+        <div class="title-area">
+            <h1>⚽ Prediction Generator</h1>
+            <p>Create beautiful prediction cards for Instagram</p>
+        </div>
+
+        <form method="POST">
+
+            <div class="input-group">
+                <label>Date</label>
+                <input type="date" name="date" required>
+            </div>
+
+            <div class="double-grid">
+
+                <div class="input-group">
+                    <label>Team 1</label>
+                    <input
+                        type="text"
+                        name="team1"
+                        placeholder="Manchester City"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label>Team 2</label>
+                    <input
+                        type="text"
+                        name="team2"
+                        placeholder="Arsenal"
+                        required>
+                </div>
+
+            </div>
+
+            <div class="double-grid">
+
+                <div class="input-group">
+                    <label>Prediction 1X2</label>
+
+                    <select name="prediction" required>
+                        <option value="1">1</option>
+                        <option value="X">X</option>
+                        <option value="2">2</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Over / Under</label>
+
+                    <select name="ou" required>
+                        <option value="Over 1.5">Over 1.5</option>
+    <option value="Under 1.5">Under 1.5</option>
+
+    <option value="Over 2.0">Over 2.0</option>
+    <option value="Under 2.0">Under 2.0</option>
+
+    <option value="Over 2.5">Over 2.5</option>
+    <option value="Under 2.5">Under 2.5</option>
+
+    <option value="Over 3.0">Over 3.0</option>
+    <option value="Under 3.0">Under 3.0</option>
+
+    <option value="Over 3.5">Over 3.5</option>
+    <option value="Under 3.5">Under 3.5</option>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="double-grid">
+
+                <div class="input-group">
+                    <label>xG Team 1</label>
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        max="5"
+                        name="xg1"
+                        placeholder="1.85"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label>xG Team 2</label>
+
+                    <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        max="5"
+                        name="xg2"
+                        placeholder="0.92"
+                        required>
+                </div>
+
+            </div>
+
+            <button class="generate-btn" type="submit">
+                Generate Prediction
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if card %}
+
+    <div class="prediction-wrapper">
+
+        <div class="prediction-card">
+
+            <div class="prediction-header">
+
+                <div class="prediction-top-text">
+                 WOLFRAM ANALYTICS
+                </div>
+
+                <div class="prediction-date">
+                    {{ card.date }}
+                </div>
+
+            </div>
+
+            <div class="versus-section">
+
+                <div class="team-block">
+
+                    <div class="team-logo-placeholder">
+                        ⚽
+                    </div>
+
+                    <div class="team-name">
+                        {{ card.team1 }}
+                    </div>
+
+                </div>
+
+                <div class="vs-text">
+                    VS
+                </div>
+
+                <div class="team-block">
+
+                    <div class="team-logo-placeholder">
+                        ⚽
+                    </div>
+
+                    <div class="team-name">
+                        {{ card.team2 }}
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="tips-section">
+
+                <div class="tip-box">
+
+                    <span class="tip-label">
+                        1X2
+                    </span>
+
+                    <span class="tip-value">
+                        {{ card.prediction }}
+                    </span>
+
+                </div>
+
+                <div class="tip-box">
+
+                    <span class="tip-label">
+                        OVER / UNDER
+                    </span>
+
+                    <span class="tip-value">
+                        {{ card.ou }}
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="xg-area">
+
+                <div class="xg-title">
+                    Expected Goals Analysis
+                </div>
+
+                <div class="xg-row">
+
+                    <div class="xg-team">
+                        {{ card.team1 }}
+                    </div>
+
+                    <div class="xg-number">
+                        {{ card.xg1 }}
+                    </div>
+
+                </div>
+
+                <div class="xg-bar-bg">
+
+                    <div
+                        class="xg-bar
+                        {% if card.xg1 < 1 %}
+                        red
+                        {% elif card.xg1 < 1.7 %}
+                        orange
+                        {% else %}
+                        green
+                        {% endif %}"
+                        style="width: {{ (card.xg1 / 3 * 100)|round }}%;">
+                    </div>
+
+                </div>
+
+                <div class="xg-row">
+
+                    <div class="xg-team">
+                        {{ card.team2 }}
+                    </div>
+
+                    <div class="xg-number">
+                        {{ card.xg2 }}
+                    </div>
+
+                </div>
+
+                <div class="xg-bar-bg">
+
+                    <div
+                        class="xg-bar
+                        {% if card.xg2 < 1 %}
+                        red
+                        {% elif card.xg2 < 1.7 %}
+                        orange
+                        {% else %}
+                        green
+                        {% endif %}"
+                        style="width: {{ (card.xg2 / 3 * 100)|round }}%;">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="footer-section">
+
+                <div class="footer-title">
+                    AI MATCH ANALYSIS
+                </div>
+
+                <div class="footer-description">
+
+                    Generated prediction based on your expected
+                    goals input and betting analysis.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
